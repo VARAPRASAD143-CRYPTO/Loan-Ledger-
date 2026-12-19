@@ -1,0 +1,3066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="claude:search" content="personal loan ledger india interest tracker rupee en-IN" />
+  <meta name="theme-color" content="#161b3d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Loan Ledger" />
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Loan%20Ledger%22%2C%22short_name%22%3A%22Loan%20Ledger%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f3f4f9%22%2C%22theme_color%22%3A%22%23161b3d%22%7D" />
+  <title>Loan Ledger</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📒</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f4f9;
+      --card: #ffffff;
+      --text: #161b3d;
+      --muted: #6a6f8c;
+      --border: #e4e6f0;
+      --hero: #161b3d;
+      --accent: #f4b400;
+      --accent-ink: #161b3d;
+      --success: #14804a;
+      --success-bg: rgba(20, 128, 74, 0.12);
+      --danger: #d92d20;
+      --danger-bg: rgba(217, 45, 32, 0.11);
+      --warn-bg: rgba(244, 180, 0, 0.18);
+      --warn-ink: #8a6400;
+      --soft: #eef0f8;
+      --overlay: rgba(13, 16, 36, 0.56);
+      --nav-bg: #ffffff;
+      --btn-bg: #161b3d;
+      --btn-text: #ffffff;
+      --font-num: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --font-body: "Figtree", ui-sans-serif, system-ui, -apple-system, sans-serif;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0d1024;
+        --card: #171b3a;
+        --text: #eef0ff;
+        --muted: #9aa0c6;
+        --border: #272c55;
+        --hero: #222873;
+        --accent: #f4b400;
+        --accent-ink: #161b3d;
+        --success: #4ade9a;
+        --success-bg: rgba(74, 222, 154, 0.16);
+        --danger: #ff8a80;
+        --danger-bg: rgba(255, 138, 128, 0.16);
+        --warn-bg: rgba(244, 180, 0, 0.22);
+        --warn-ink: #ffd154;
+        --soft: #20254d;
+        --overlay: rgba(5, 7, 18, 0.72);
+        --nav-bg: #171b3a;
+        --btn-bg: #f4b400;
+        --btn-text: #161b3d;
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0d1024;
+      --card: #171b3a;
+      --text: #eef0ff;
+      --muted: #9aa0c6;
+      --border: #272c55;
+      --hero: #222873;
+      --accent: #f4b400;
+      --accent-ink: #161b3d;
+      --success: #4ade9a;
+      --success-bg: rgba(74, 222, 154, 0.16);
+      --danger: #ff8a80;
+      --danger-bg: rgba(255, 138, 128, 0.16);
+      --warn-bg: rgba(244, 180, 0, 0.22);
+      --warn-ink: #ffd154;
+      --soft: #20254d;
+      --overlay: rgba(5, 7, 18, 0.72);
+      --nav-bg: #171b3a;
+      --btn-bg: #f4b400;
+      --btn-text: #161b3d;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.4;
+      min-height: 100%;
+    }
+
+    .app {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: calc(16px + var(--safe-top)) calc(16px + var(--safe-right)) calc(116px + var(--safe-bottom)) calc(16px + var(--safe-left));
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      font-size: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .hero {
+      background: var(--hero);
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 22px 20px 18px;
+      margin-bottom: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .hero-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 4px;
+    }
+
+    .hero-amount {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: clamp(40px, 12vw, 52px);
+      line-height: 1.08;
+      color: var(--accent);
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.88);
+      margin-top: 6px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 10px;
+      min-width: 0;
+    }
+
+    .hero-stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      line-height: 1.25;
+      margin-bottom: 4px;
+    }
+
+    .hero-stat-val {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 15px;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    h2.section-title {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 20px;
+      margin: 8px 0 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .collect-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .collect-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 19px;
+      color: #ffffff;
+      flex-shrink: 0;
+      text-transform: uppercase;
+    }
+
+    .collect-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .borrower-name {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .muted-line {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .collect-amount {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .collect-amount .big {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 22px;
+      color: var(--danger);
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .collect-amount .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .action-row.single {
+      grid-template-columns: 1fr;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      padding: 13px 16px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 1.2;
+      cursor: pointer;
+      text-decoration: none;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      min-height: 48px;
+      width: 100%;
+    }
+
+    .btn-ghost {
+      background: var(--soft);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: rgba(217, 45, 32, 0.25);
+    }
+
+    .btn-danger.confirming {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 7px 12px;
+      font-size: 13px;
+      border-radius: 10px;
+      width: auto;
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 16px 13px 42px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      pointer-events: none;
+    }
+
+    .loan-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+
+    .loan-header {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: inherit;
+      padding: 16px;
+      cursor: pointer;
+      display: block;
+      font-family: inherit;
+    }
+
+    .loan-head-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .loan-principal {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .loan-principal .val {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 18px;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loan-principal .lbl {
+      font-size: 11px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .loan-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .strip-item .lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .strip-item .val {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .strip-item .sub {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+      margin-top: 2px;
+    }
+
+    .c-success { color: var(--success); }
+    .c-danger { color: var(--danger); }
+    .c-muted { color: var(--muted); }
+
+    .loan-body {
+      padding: 0 16px 16px;
+      border-top: 1px solid var(--border);
+    }
+
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .fact {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 10px 12px;
+    }
+
+    .fact .lbl {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .fact .val {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 16px;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sub-section {
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .sub-title {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 15px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .entry-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .entry-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--soft);
+      border-radius: 12px;
+      padding: 9px 12px;
+      font-size: 14px;
+    }
+
+    .entry-row .meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .entry-row .date {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .entry-row .amt {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .inline-add {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-add input {
+      width: 100%;
+      min-width: 0;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .inline-add button {
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 12px;
+      border: 0;
+      background: var(--btn-bg);
+      color: var(--btn-text);
+      font-weight: 700;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .months-toggle {
+      width: 100%;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+
+    .month-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .month-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      flex-wrap: wrap;
+    }
+
+    .month-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .month-date {
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .month-amt {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .month-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .chip-paid {
+      background: var(--success-bg);
+      color: var(--success);
+    }
+
+    .chip-partly {
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+
+    .chip-pending {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .proofs-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .proof-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .notes-box {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+    }
+
+    .summary-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .summary-row:first-child {
+      padding-top: 0;
+    }
+
+    .summary-row .lbl {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .summary-row .val {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 20px;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .person-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+    }
+
+    .person-name {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 17px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .person-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .person-grid .lbl {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .person-grid .val {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 15px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .empty-state {
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 20px;
+      padding: 28px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 16px;
+    }
+
+    .banner {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid rgba(217, 45, 32, 0.25);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    .loading-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 17px;
+    }
+
+    /* Bottom navigation */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      background: var(--nav-bg);
+      border-top: 1px solid var(--border);
+      padding: 8px calc(12px + var(--safe-right)) calc(8px + var(--safe-bottom)) calc(12px + var(--safe-left));
+    }
+
+    .bottom-nav-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+    }
+
+    .nav-tab {
+      background: transparent;
+      border: 0;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .nav-tab.active {
+      color: var(--text);
+    }
+
+    .nav-tab.active svg {
+      color: var(--accent);
+    }
+
+    .fab {
+      position: fixed;
+      right: max(18px, calc(50% - 302px + var(--safe-right)));
+      bottom: calc(82px + var(--safe-bottom));
+      z-index: 45;
+      width: 60px;
+      height: 60px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(22, 27, 61, 0.24);
+    }
+
+    /* Bottom sheet */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: var(--overlay);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--card);
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      padding: 20px calc(18px + var(--safe-right)) calc(22px + var(--safe-bottom)) calc(18px + var(--safe-left));
+      transform: translateY(100%);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .overlay.open .sheet {
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .overlay, .sheet {
+        transition: none !important;
+      }
+    }
+
+    .sheet-handle {
+      width: 40px;
+      height: 4px;
+      border-radius: 999px;
+      background: var(--border);
+      margin: 0 auto 14px;
+    }
+
+    .sheet-title {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 22px;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 16px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .rate-chips {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rate-chip {
+      border: 1px solid var(--border);
+      background: var(--soft);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-family: var(--font-num);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .rate-chip.active {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    .seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 10px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .seg button.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .overpay-box {
+      background: var(--warn-bg);
+      border: 1px solid rgba(244, 180, 0, 0.4);
+      border-radius: 16px;
+      padding: 14px;
+      margin: 14px 0;
+    }
+
+    .overpay-title {
+      font-family: var(--font-num);
+      font-weight: 800;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+
+    .overpay-note {
+      font-size: 14px;
+      margin: 8px 0 12px;
+      line-height: 1.4;
+    }
+
+    .proof-preview-img {
+      width: 100%;
+      max-height: 60vh;
+      object-fit: contain;
+      border-radius: 14px;
+      background: var(--bg);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(92px + var(--safe-bottom));
+      transform: translateX(-50%);
+      z-index: 120;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      max-width: calc(100% - 32px);
+      text-align: center;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sync-btn {
+      position: relative;
+    }
+
+    .sync-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--muted);
+      border: 1.5px solid var(--card);
+    }
+
+    .sync-dot.ok {
+      background: var(--success);
+    }
+
+    .sync-dot.busy {
+      background: var(--accent);
+    }
+
+    .sync-dot.err {
+      background: var(--danger);
+    }
+
+    .sync-status-card {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .sync-help {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin: 6px 0 0;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand"><span aria-hidden="true">📒</span> Loan Ledger</div>
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn sync-btn" id="syncBtn" aria-label="Google Drive cloud sync settings" title="Google Drive sync">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+          </svg>
+          <span class="sync-dot" id="syncDot"></span>
+        </button>
+        <button type="button" class="icon-btn" id="themeBtn" aria-label="Switch light or dark theme" title="Switch theme">🌓</button>
+      </div>
+    </div>
+
+    <div id="storageError" class="banner hidden"></div>
+    <main id="viewRoot">
+      <div class="loading-state">Loading your loans…</div>
+    </main>
+  </div>
+
+  <button type="button" class="fab" id="fabAdd" aria-label="Add new loan">+</button>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <div class="bottom-nav-inner">
+      <button type="button" class="nav-tab active" data-tab="home">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.5L12 3l9 7.5"></path>
+          <path d="M5 10v10h14V10"></path>
+        </svg>
+        <span>Home</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="loans">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 6h16M4 12h16M4 18h10"></path>
+        </svg>
+        <span>Loans</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="summary">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 20V10M12 20V4M6 20v-6"></path>
+        </svg>
+        <span>Summary</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Add / Edit Loan Sheet -->
+  <div class="overlay" id="loanSheetOverlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loanSheetTitle">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title" id="loanSheetTitle">New loan</h2>
+      <form id="loanForm" novalidate>
+        <div class="field">
+          <label for="fName">Borrower name</label>
+          <input id="fName" type="text" autocomplete="name" placeholder="e.g. Lakshmi" required />
+        </div>
+        <div class="field">
+          <label for="fPhone">Phone number</label>
+          <input id="fPhone" type="tel" autocomplete="tel" placeholder="Optional, for Call button" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="fAmount">Amount given (₹)</label>
+            <input id="fAmount" type="number" inputmode="decimal" step="any" min="1" placeholder="10000" required />
+          </div>
+          <div class="field">
+            <label for="fDate">Date given</label>
+            <input id="fDate" type="date" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="fRate">Interest (₹ per ₹100)</label>
+          <input id="fRate" type="number" inputmode="decimal" step="any" min="0" value="1" required />
+          <div class="rate-chips" id="rateChips">
+            <button type="button" class="rate-chip" data-rate="1">₹1</button>
+            <button type="button" class="rate-chip" data-rate="1.5">₹1.5</button>
+            <button type="button" class="rate-chip" data-rate="2">₹2</button>
+            <button type="button" class="rate-chip" data-rate="3">₹3</button>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Charged every</label>
+            <div class="seg" id="unitSeg">
+              <button type="button" data-unit="month" class="active">Month</button>
+              <button type="button" data-unit="year">Year</button>
+            </div>
+          </div>
+          <div class="field">
+            <label>Interest type</label>
+            <div class="seg" id="typeSeg">
+              <button type="button" data-type="simple" class="active">Simple</button>
+              <button type="button" data-type="compound">Compound</button>
+            </div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="fProofs">Proof (photo or PDF)</label>
+          <input id="fProofs" type="file" accept="image/*,application/pdf" multiple />
+          <div class="proofs-row" id="sheetProofList" style="margin-top:8px;"></div>
+        </div>
+        <div class="field">
+          <label for="fNotes">Notes (witness, stamp paper number)</label>
+          <textarea id="fNotes" rows="2" placeholder="Optional details"></textarea>
+        </div>
+        <div id="loanFormError" class="banner hidden"></div>
+        <div class="action-row">
+          <button type="button" class="btn btn-ghost" id="loanCancelBtn">Cancel</button>
+          <button type="submit" class="btn">Save loan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Receive Interest Sheet -->
+  <div class="overlay" id="receiveSheetOverlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="receiveSheetTitle">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title" id="receiveSheetTitle">Interest from Borrower</h2>
+      <div class="muted-line" id="receivePendingLine" style="font-size:15px;margin-bottom:14px;">Pending interest: ₹0</div>
+      <form id="receiveForm" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="rAmount">Amount received (₹)</label>
+            <input id="rAmount" type="number" inputmode="decimal" step="any" min="0.01" required />
+          </div>
+          <div class="field">
+            <label for="rDate">Date</label>
+            <input id="rDate" type="date" required />
+          </div>
+        </div>
+        <div id="receiveFormError" class="banner hidden"></div>
+        <div id="overpayChoiceBox" class="overpay-box hidden">
+          <div class="overpay-title" id="overpayTitle">Extra amount received</div>
+          <div class="overpay-note">Interest: clears the pending months in order, and any balance reduces the next month's interest automatically.</div>
+          <div class="action-row">
+            <button type="button" class="btn btn-ghost" id="overpayPrincipalBtn">Subtract from principal</button>
+            <button type="button" class="btn" id="overpayInterestBtn">Subtract from interest</button>
+          </div>
+        </div>
+        <div class="action-row" id="receiveActionsRow">
+          <button type="button" class="btn btn-ghost" id="receiveCancelBtn">Cancel</button>
+          <button type="submit" class="btn">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Proof Preview Sheet -->
+  <div class="overlay" id="proofSheetOverlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="proofSheetTitle">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title" id="proofSheetTitle">Proof</h2>
+      <div id="proofPreviewBody"></div>
+      <div class="action-row single" style="margin-top:14px;">
+        <button type="button" class="btn btn-ghost" id="proofCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Drive Sync & Backup Sheet -->
+  <div class="overlay" id="syncSheetOverlay" aria-hidden="true">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="syncSheetTitle">
+      <div class="sheet-handle"></div>
+      <h2 class="sheet-title" id="syncSheetTitle">Google Drive sync</h2>
+      <div class="sync-status-card" id="syncStatusText">Local only — sign in with Google to sync loans and proof photos across your devices.</div>
+      <div class="field">
+        <label for="driveClientId">Google OAuth Client ID</label>
+        <input id="driveClientId" type="text" placeholder="123456-abc.apps.googleusercontent.com" autocomplete="off" />
+        <p class="sync-help">Uses your own free Google Drive storage (a private “Loan Ledger” folder). Create a free Web OAuth Client ID in Google Cloud Console with the Google Drive API enabled and add this site’s exact URL under Authorized JavaScript origins.</p>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn btn-ghost" id="saveClientIdBtn">Save Client ID</button>
+        <button type="button" class="btn" id="driveSignInBtn">Sign in &amp; Sync</button>
+      </div>
+      <div class="action-row" id="driveConnectedRow" style="margin-top:10px;display:none;">
+        <button type="button" class="btn btn-ghost" id="driveSyncNowBtn">Sync now</button>
+        <button type="button" class="btn btn-danger" id="driveSignOutBtn">Disconnect</button>
+      </div>
+
+      <div class="sub-section" style="margin-top:18px;">
+        <div class="sub-title"><span>Manual backup</span></div>
+        <div class="action-row">
+          <button type="button" class="btn btn-ghost" id="exportBackupBtn">Export JSON</button>
+          <button type="button" class="btn btn-ghost" id="importBackupBtn">Import JSON</button>
+        </div>
+        <input type="file" id="importBackupInput" accept="application/json,.json" class="hidden" />
+      </div>
+
+      <div class="action-row single" style="margin-top:14px;">
+        <button type="button" class="btn btn-ghost" id="syncCloseBtn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden file input for "+ Add proof" inside an expanded loan card -->
+  <input type="file" id="cardProofInput" accept="image/*,application/pdf" multiple class="hidden" />
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'loan_ledger_v1';
+      const DELETED_KEY = 'loan_ledger_deleted_v1';
+      const CLIENT_ID_KEY = 'loan_ledger_drive_client_id';
+      const DEFAULT_DRIVE_CLIENT_ID = '722100287612-7ensu5dlvdl4msqfert3sfqmj2esriat.apps.googleusercontent.com';
+      const DRIVE_FOLDER_NAME = 'Loan Ledger';
+      const DRIVE_DATA_FILE = 'loan-ledger-data.json';
+      const DRIVE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
+      const DRIVE_TOKEN_KEY = 'loan_ledger_drive_token';
+      const DRIVE_EXPIRY_KEY = 'loan_ledger_drive_expiry';
+      const DRIVE_AUTO_KEY = 'loan_ledger_drive_auto';
+      const DRIVE_POLL_MS = 30000;
+      const THEME_KEY = 'loan_ledger_theme';
+      const IDB_NAME = 'loan_ledger_assets';
+      const IDB_STORE = 'proofs';
+      const AVATAR_COLORS = ['#1e3a8a', '#0f766e', '#9a3412', '#6d28d9', '#be123c', '#15803d'];
+
+      // App state
+      let loans = [];
+      let activeTab = 'home';
+      let searchQuery = '';
+      const expandedLoans = new Set();
+      const expandedMonths = new Set();
+      const deleteArmTimers = new Map();
+      const armedDeletes = new Set();
+      const memoryProofs = new Map();
+
+      let editingLoanId = null;
+      let pendingSheetProofs = [];
+      let loanUnit = 'month';
+      let loanType = 'simple';
+      let receiveLoanId = null;
+      let receivePendingAmt = 0;
+      let cardProofLoanId = null;
+      let toastTimer = null;
+      let deletedMap = {};
+      let driveAccessToken = '';
+      let driveTokenExpiry = 0;
+      let driveFolderId = '';
+      let driveDataFileId = '';
+      let driveSyncTimer = null;
+      let driveBusy = false;
+      let driveStatusMsg = 'Local only — sign in with Google to sync loans and proof photos across your devices.';
+      let gsiLoadPromise = null;
+
+      // Utility helpers
+      function esc(val) {
+        return String(val == null ? '' : val)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function round2(n) {
+        const v = Math.round((Number(n) + Number.EPSILON) * 100) / 100;
+        return Math.abs(v) < 0.005 ? 0 : v;
+      }
+
+      function todayISO() {
+        const d = new Date();
+        return formatISO(d.getFullYear(), d.getMonth() + 1, d.getDate());
+      }
+
+      function formatISO(y, m, d) {
+        return String(y).padStart(4, '0') + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+
+      function addPeriods(startStr, unit, n) {
+        const parts = String(startStr || '').split('-').map(Number);
+        if (parts.length !== 3 || !parts[0] || !parts[1] || !parts[2]) return todayISO();
+        const [y, m, d] = parts;
+        if (unit === 'year') {
+          const ty = y + n;
+          const last = new Date(ty, m, 0).getDate();
+          return formatISO(ty, m, Math.min(d, last));
+        }
+        const totalM = (m - 1) + n;
+        const ty = y + Math.floor(totalM / 12);
+        const tm = (totalM % 12) + 1;
+        const last = new Date(ty, tm, 0).getDate();
+        return formatISO(ty, tm, Math.min(d, last));
+      }
+
+      function formatINR(num) {
+        const v = round2(num);
+        const hasDecimals = Math.abs(v % 1) > 0.001;
+        return '₹' + v.toLocaleString('en-IN', {
+          minimumFractionDigits: hasDecimals ? 2 : 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatDateShort(iso) {
+        const parts = String(iso || '').split('-').map(Number);
+        if (parts.length !== 3 || !parts[0]) return iso || '';
+        const d = new Date(parts[0], parts[1] - 1, parts[2]);
+        return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+      }
+
+      function avatarColor(name) {
+        const s = String(name || '');
+        let hash = 0;
+        for (let i = 0; i < s.length; i++) hash = ((hash << 5) - hash) + s.charCodeAt(i);
+        return AVATAR_COLORS[Math.abs(hash) % AVATAR_COLORS.length];
+      }
+
+      function initials(name) {
+        const parts = String(name || '?').trim().split(/\s+/).filter(Boolean);
+        if (!parts.length) return '?';
+        if (parts.length === 1) return parts[0].slice(0, 1).toUpperCase();
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+
+      function safeTel(phone) {
+        return String(phone || '').replace(/[^\d+]/g, '');
+      }
+
+      function uid() {
+        return 'ln_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function showStorageError(msg) {
+        const el = document.getElementById('storageError');
+        if (!msg) {
+          el.classList.add('hidden');
+          el.textContent = '';
+          return;
+        }
+        el.textContent = msg;
+        el.classList.remove('hidden');
+      }
+
+      // IndexedDB for proof photos / PDFs (falls back to memory)
+      function openProofDB() {
+        return new Promise((resolve, reject) => {
+          try {
+            if (!window.indexedDB) return reject(new Error('IndexedDB unavailable'));
+            const req = window.indexedDB.open(IDB_NAME, 1);
+            req.onupgradeneeded = () => {
+              const db = req.result;
+              if (!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE);
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error || new Error('Could not open proof storage'));
+          } catch (e) {
+            reject(e);
+          }
+        });
+      }
+
+      async function saveProofAsset(file) {
+        const id = 'pf_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Could not read file'));
+          reader.readAsDataURL(file);
+        });
+        const record = { id, name: file.name || 'Proof', type: file.type || 'application/octet-stream', dataUrl };
+        memoryProofs.set(id, record);
+        try {
+          const db = await openProofDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(record, id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {
+          // Keep in memory fallback silently if IDB is blocked
+        }
+        return { id, name: record.name, type: record.type, driveId: '' };
+      }
+
+      async function loadProofAsset(id) {
+        if (memoryProofs.has(id)) return memoryProofs.get(id);
+        try {
+          const db = await openProofDB();
+          const rec = await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readonly');
+            const req = tx.objectStore(IDB_STORE).get(id);
+            req.onsuccess = () => resolve(req.result || null);
+            req.onerror = () => reject(req.error);
+          });
+          if (rec) memoryProofs.set(id, rec);
+          return rec;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      // Loan storage (localStorage with safe try/catch)
+      function normalizeLoan(raw) {
+        return {
+          id: String(raw.id || uid()),
+          name: String(raw.name || '').trim(),
+          phone: String(raw.phone || '').trim(),
+          amount: Number(raw.amount) || 0,
+          date: String(raw.date || todayISO()),
+          rate: raw.rate === 0 ? 0 : (Number(raw.rate) || 1),
+          unit: raw.unit === 'year' ? 'year' : 'month',
+          type: raw.type === 'compound' ? 'compound' : 'simple',
+          notes: String(raw.notes || ''),
+          returns: Array.isArray(raw.returns) ? raw.returns.map(r => ({ date: String(r.date || todayISO()), amount: Number(r.amount) || 0 })).filter(r => r.amount > 0) : [],
+          receipts: Array.isArray(raw.receipts) ? raw.receipts.map(r => ({ date: String(r.date || todayISO()), amount: Number(r.amount) || 0 })).filter(r => r.amount > 0) : [],
+          paid: Array.isArray(raw.paid) ? raw.paid.map(Number).filter(n => Number.isInteger(n) && n >= 1) : [],
+          proofs: Array.isArray(raw.proofs) ? raw.proofs.map(p => ({ id: String(p.id || ''), name: String(p.name || 'Proof'), driveId: p.driveId ? String(p.driveId) : '', type: p.type ? String(p.type) : '' })).filter(p => p.id) : [],
+          created: Number(raw.created) || Date.now(),
+          updated: Number(raw.updated) || Number(raw.created) || Date.now()
+        };
+      }
+
+      function loadLoans() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) {
+            loans = [];
+          } else {
+            const parsed = JSON.parse(raw);
+            loans = Array.isArray(parsed) ? parsed.map(normalizeLoan) : [];
+          }
+          const rawDel = localStorage.getItem(DELETED_KEY);
+          deletedMap = rawDel ? (JSON.parse(rawDel) || {}) : {};
+          showStorageError('');
+        } catch (err) {
+          loans = [];
+          deletedMap = {};
+          showStorageError('Storage is unavailable right now. Changes will stay only while this page is open.');
+        }
+      }
+
+      function persistLoans(skipDrivePush) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(loans));
+          localStorage.setItem(DELETED_KEY, JSON.stringify(deletedMap));
+          showStorageError('');
+          if (!skipDrivePush && isDriveSignedIn()) {
+            scheduleDrivePush();
+          }
+          return true;
+        } catch (err) {
+          showStorageError('Could not save: ' + (err && err.message ? err.message : 'storage is full or unavailable.'));
+          return false;
+        }
+      }
+
+      // Core interest & payment calculation engine
+      function calcLoan(loan, refDate) {
+        const today = refDate || todayISO();
+        const curMonthPrefix = today.slice(0, 7);
+        const unit = loan.unit === 'year' ? 'year' : 'month';
+        const isCompound = loan.type === 'compound';
+        const rate = Number(loan.rate) || 0;
+        const returns = Array.isArray(loan.returns) ? loan.returns : [];
+        const receipts = Array.isArray(loan.receipts) ? loan.receipts : [];
+        const legacyPaidSet = new Set(Array.isArray(loan.paid) ? loan.paid.map(Number) : []);
+
+        const totalReturned = round2(returns.reduce((s, r) => s + (Number(r.amount) || 0), 0));
+        const principalLeft = Math.max(0, round2((Number(loan.amount) || 0) - totalReturned));
+        const totalReceiptsPool = round2(receipts.reduce((s, r) => s + (Number(r.amount) || 0), 0));
+
+        let poolRemaining = totalReceiptsPool;
+        let unpaidCarried = 0;
+        let totalInterest = 0;
+        let legacyPaidInterest = 0;
+        let receivedThisMonth = 0;
+        let pendingPeriodsCount = 0;
+        const periods = [];
+
+        for (let k = 1; k <= 1200; k++) {
+          const dueDate = addPeriods(loan.date, unit, k);
+          if (dueDate > today) break;
+          const startDate = addPeriods(loan.date, unit, k - 1);
+
+          const returnedByStart = round2(
+            returns.reduce((s, r) => (r.date <= startDate ? s + (Number(r.amount) || 0) : s), 0)
+          );
+          const principalAtStart = Math.max(0, round2((Number(loan.amount) || 0) - returnedByStart));
+          const base = isCompound ? round2(principalAtStart + unpaidCarried) : principalAtStart;
+          const interest = round2(base * rate / 100);
+          totalInterest = round2(totalInterest + interest);
+
+          let paidAmount = 0;
+          let left = interest;
+          let status = 'pending';
+          let isLegacyPaid = false;
+
+          if (legacyPaidSet.has(k)) {
+            isLegacyPaid = true;
+            paidAmount = interest;
+            left = 0;
+            status = 'paid';
+            legacyPaidInterest = round2(legacyPaidInterest + interest);
+          } else {
+            const take = Math.min(poolRemaining, interest);
+            paidAmount = round2(take);
+            poolRemaining = round2(poolRemaining - take);
+            left = round2(interest - paidAmount);
+            if (left <= 0.005) {
+              left = 0;
+              status = 'paid';
+            } else if (paidAmount > 0.005) {
+              status = 'partly';
+            } else {
+              status = 'pending';
+            }
+          }
+
+          if (left > 0) pendingPeriodsCount++;
+          if (dueDate.slice(0, 7) === curMonthPrefix) {
+            receivedThisMonth = round2(receivedThisMonth + paidAmount);
+          }
+          unpaidCarried = round2(unpaidCarried + left);
+
+          periods.push({
+            num: k,
+            startDate,
+            dueDate,
+            principalAtStart,
+            amount: interest,
+            paidAmount,
+            left,
+            status,
+            isLegacyPaid
+          });
+        }
+
+        const interestPending = round2(periods.reduce((s, p) => s + p.left, 0));
+        const advanceCredit = round2(Math.max(0, poolRemaining));
+        const interestReceived = round2(totalReceiptsPool + legacyPaidInterest);
+        const nextDueDate = addPeriods(loan.date, unit, periods.length + 1);
+
+        return {
+          totalReturned,
+          principalLeft,
+          totalInterest,
+          interestReceived,
+          interestPending,
+          advanceCredit,
+          receivedThisMonth,
+          pendingPeriodsCount,
+          periods,
+          nextDueDate,
+          totalPaidAll: round2(interestReceived + totalReturned)
+        };
+      }
+
+      // Theme handling
+      function initTheme() {
+        try {
+          const saved = localStorage.getItem(THEME_KEY);
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      }
+
+      function toggleTheme() {
+        const current = document.documentElement.getAttribute('data-theme');
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        const isDark = current ? current === 'dark' : prefersDark;
+        const next = isDark ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', next);
+        try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+      }
+
+      // Rendering
+      function render() {
+        document.querySelectorAll('.nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === activeTab);
+        });
+
+        const root = document.getElementById('viewRoot');
+        const today = todayISO();
+        const computed = loans.map(loan => ({ loan, calc: calcLoan(loan, today) }));
+
+        if (activeTab === 'home') {
+          root.innerHTML = renderHome(computed);
+        } else if (activeTab === 'loans') {
+          root.innerHTML = renderLoans(computed);
+        } else {
+          root.innerHTML = renderSummary(computed);
+        }
+      }
+
+      function renderHome(computed) {
+        const totalPending = round2(computed.reduce((s, x) => s + x.calc.interestPending, 0));
+        const totalPrincipalLeft = round2(computed.reduce((s, x) => s + x.calc.principalLeft, 0));
+        const totalReceived = round2(computed.reduce((s, x) => s + x.calc.interestReceived, 0));
+        const totalReceivedThisMonth = round2(computed.reduce((s, x) => s + x.calc.receivedThisMonth, 0));
+
+        const pendingList = computed
+          .filter(x => x.calc.interestPending > 0)
+          .sort((a, b) => b.calc.interestPending - a.calc.interestPending);
+
+        const count = pendingList.length;
+        const heroSub = count === 0
+          ? 'Everything is collected'
+          : `from ${count} ${count === 1 ? 'person' : 'people'}`;
+
+        let collectHtml = '';
+        if (count === 0) {
+          collectHtml = `<div class="empty-state">Nothing pending. All interest is collected.</div>`;
+        } else {
+          collectHtml = pendingList.map(({ loan, calc }) => {
+            const unitLabel = loan.unit === 'year'
+              ? (calc.pendingPeriodsCount === 1 ? 'year' : 'years')
+              : (calc.pendingPeriodsCount === 1 ? 'month' : 'months');
+            const tel = safeTel(loan.phone);
+            return `
+              <div class="collect-card">
+                <div class="collect-top">
+                  <div class="avatar" style="background:${avatarColor(loan.name)}">${esc(initials(loan.name))}</div>
+                  <div class="collect-info">
+                    <div class="borrower-name">${esc(loan.name)}</div>
+                    <div class="muted-line">${calc.pendingPeriodsCount} ${unitLabel} pending</div>
+                  </div>
+                  <div class="collect-amount">
+                    <div class="big">${esc(formatINR(calc.interestPending))}</div>
+                    <div class="lbl">interest</div>
+                  </div>
+                </div>
+                <div class="action-row ${tel ? '' : 'single'}">
+                  ${tel ? `<a class="btn btn-ghost" href="tel:${esc(tel)}">Call</a>` : ''}
+                  <button type="button" class="btn" data-action="open-receive" data-id="${esc(loan.id)}">Receive interest</button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+
+        return `
+          <section class="hero">
+            <div class="hero-label">Interest to collect now</div>
+            <div class="hero-amount">${esc(formatINR(totalPending))}</div>
+            <div class="hero-sub">${esc(heroSub)}</div>
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-label">Money lent out</div>
+                <div class="hero-stat-val">${esc(formatINR(totalPrincipalLeft))}</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">Received so far</div>
+                <div class="hero-stat-val">${esc(formatINR(totalReceived))}</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-label">Received this month</div>
+                <div class="hero-stat-val">${esc(formatINR(totalReceivedThisMonth))}</div>
+              </div>
+            </div>
+          </section>
+          <h2 class="section-title">Collect now</h2>
+          ${collectHtml}
+        `;
+      }
+
+      function renderLoans(computed) {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = computed
+          .slice()
+          .sort((a, b) => a.loan.name.localeCompare(b.loan.name))
+          .filter(x => !q || x.loan.name.toLowerCase().includes(q));
+
+        let listHtml = '';
+        if (loans.length === 0) {
+          listHtml = `<div class="empty-state">No loans yet. Tap the yellow + button to add one.</div>`;
+        } else if (filtered.length === 0) {
+          listHtml = `<div class="empty-state">No matching borrower found.</div>`;
+        } else {
+          listHtml = filtered.map(({ loan, calc }) => renderLoanCard(loan, calc)).join('');
+        }
+
+        return `
+          <h2 class="section-title">All loans</h2>
+          <div class="search-box">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+            <input type="search" id="searchInput" value="${esc(searchQuery)}" placeholder="Search by name" aria-label="Search by name" />
+          </div>
+          ${listHtml}
+        `;
+      }
+
+      function renderLoanCard(loan, calc) {
+        const isOpen = expandedLoans.has(loan.id);
+        const monthsOpen = expandedMonths.has(loan.id);
+        const isArmed = armedDeletes.has(loan.id);
+        const tel = safeTel(loan.phone);
+        const rateText = `₹${loan.rate} per ₹100 every ${loan.unit === 'year' ? 'year' : 'month'} · ${loan.type === 'compound' ? 'Compound' : 'Simple'}`;
+        const pendingClass = calc.interestPending > 0 ? 'c-danger' : 'c-muted';
+
+        let bodyHtml = '';
+        if (isOpen) {
+          const receiptsHtml = loan.receipts.length
+            ? loan.receipts.map((r, idx) => `
+                <div class="entry-row">
+                  <div class="meta">
+                    <span class="date">${esc(formatDateShort(r.date))}</span>
+                    <span class="amt c-success">${esc(formatINR(r.amount))}</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="remove-receipt" data-id="${esc(loan.id)}" data-idx="${idx}">Remove</button>
+                </div>
+              `).join('')
+            : `<div class="muted-line" style="margin-bottom:10px;">No interest payments yet.</div>`;
+
+          const returnsHtml = loan.returns.length
+            ? loan.returns.map((r, idx) => `
+                <div class="entry-row">
+                  <div class="meta">
+                    <span class="date">${esc(formatDateShort(r.date))}</span>
+                    <span class="amt">${esc(formatINR(r.amount))}</span>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="remove-return" data-id="${esc(loan.id)}" data-idx="${idx}">Remove</button>
+                </div>
+              `).join('')
+            : `<div class="muted-line" style="margin-bottom:10px;">No principal returned yet.</div>`;
+
+          const monthsListHtml = monthsOpen ? `
+            <div class="month-list">
+              ${calc.periods.length === 0
+                ? `<div class="muted-line">No completed ${loan.unit === 'year' ? 'years' : 'months'} yet. First interest is on ${esc(formatDateShort(calc.nextDueDate))}.</div>`
+                : calc.periods.map(p => {
+                    let chipHtml = '';
+                    if (p.status === 'paid') {
+                      chipHtml = `<span class="chip chip-paid">Paid</span>`;
+                    } else if (p.status === 'partly') {
+                      chipHtml = `<span class="chip chip-partly">Partly paid · ${esc(formatINR(p.left))} left</span>`;
+                    } else {
+                      chipHtml = `<span class="chip chip-pending">Pending</span>`;
+                    }
+                    const undoBtn = p.isLegacyPaid
+                      ? `<button type="button" class="btn btn-ghost btn-sm" data-action="undo-legacy-paid" data-id="${esc(loan.id)}" data-num="${p.num}">Undo</button>`
+                      : '';
+                    return `
+                      <div class="month-row">
+                        <div class="month-info">
+                          <span class="month-date">${esc(formatDateShort(p.dueDate))}</span>
+                          <span class="month-amt">${esc(formatINR(p.amount))}</span>
+                        </div>
+                        <div class="month-right">
+                          ${chipHtml}
+                          ${undoBtn}
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+            </div>
+          ` : '';
+
+          const proofsHtml = loan.proofs.map((p, idx) => `
+            <button type="button" class="proof-link" data-action="view-proof" data-proof-id="${esc(p.id)}" data-proof-label="Proof ${idx + 1}">Proof ${idx + 1}</button>
+          `).join('');
+
+          const today = todayISO();
+
+          bodyHtml = `
+            <div class="loan-body">
+              <div class="facts-grid">
+                <div class="fact">
+                  <div class="lbl">Given on</div>
+                  <div class="val">${esc(formatDateShort(loan.date))}</div>
+                </div>
+                <div class="fact">
+                  <div class="lbl">Amount given</div>
+                  <div class="val">${esc(formatINR(loan.amount))}</div>
+                </div>
+                <div class="fact">
+                  <div class="lbl">Next interest on</div>
+                  <div class="val">${esc(formatDateShort(calc.nextDueDate))}</div>
+                </div>
+                <div class="fact">
+                  <div class="lbl">Interest received</div>
+                  <div class="val c-success">${esc(formatINR(calc.interestReceived))}</div>
+                </div>
+                ${calc.advanceCredit > 0 ? `
+                  <div class="fact" style="grid-column: span 2;">
+                    <div class="lbl">Advance credit</div>
+                    <div class="val c-success">${esc(formatINR(calc.advanceCredit))}</div>
+                  </div>
+                ` : ''}
+              </div>
+
+              ${tel ? `<a class="btn btn-full" href="tel:${esc(tel)}">Call ${esc(loan.phone)}</a>` : ''}
+
+              <div class="sub-section">
+                <div class="sub-title">
+                  <span>Interest received</span>
+                  <span class="${pendingClass}">Pending ${esc(formatINR(calc.interestPending))}</span>
+                </div>
+                <div class="entry-list">${receiptsHtml}</div>
+                <div class="inline-add">
+                  <input type="date" id="addRecDate_${esc(loan.id)}" value="${esc(today)}" aria-label="Interest payment date" />
+                  <input type="number" inputmode="decimal" step="any" min="0" id="addRecAmt_${esc(loan.id)}" placeholder="Amount ₹" aria-label="Interest payment amount" />
+                  <button type="button" data-action="add-receipt-inline" data-id="${esc(loan.id)}">Add</button>
+                </div>
+              </div>
+
+              <div class="sub-section">
+                <div class="sub-title"><span>Principal returned</span></div>
+                <div class="entry-list">${returnsHtml}</div>
+                <div class="inline-add">
+                  <input type="date" id="addRetDate_${esc(loan.id)}" value="${esc(today)}" aria-label="Principal return date" />
+                  <input type="number" inputmode="decimal" step="any" min="0" id="addRetAmt_${esc(loan.id)}" placeholder="Amount ₹" aria-label="Principal return amount" />
+                  <button type="button" data-action="add-return-inline" data-id="${esc(loan.id)}">Add</button>
+                </div>
+              </div>
+
+              <div class="sub-section">
+                <button type="button" class="months-toggle" data-action="toggle-months" data-id="${esc(loan.id)}">
+                  <span>Month-wise details (${calc.periods.length})</span>
+                  <span>${monthsOpen ? 'Hide' : 'Show'}</span>
+                </button>
+                ${monthsListHtml}
+              </div>
+
+              <div class="sub-section">
+                <div class="proofs-row">
+                  ${proofsHtml}
+                  <button type="button" class="btn btn-ghost btn-sm" data-action="add-proof" data-id="${esc(loan.id)}">+ Add proof</button>
+                </div>
+              </div>
+
+              ${loan.notes ? `
+                <div class="sub-section">
+                  <div class="sub-title"><span>Notes</span></div>
+                  <div class="notes-box">${esc(loan.notes)}</div>
+                </div>
+              ` : ''}
+
+              <div class="action-row" style="margin-top:16px;">
+                <button type="button" class="btn btn-ghost" data-action="edit-loan" data-id="${esc(loan.id)}">Edit</button>
+                <button type="button" class="btn btn-danger ${isArmed ? 'confirming' : ''}" data-action="delete-loan" data-id="${esc(loan.id)}">
+                  ${isArmed ? 'Tap again to delete' : 'Delete'}
+                </button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="loan-card">
+            <button type="button" class="loan-header" data-action="toggle-loan" data-id="${esc(loan.id)}" aria-expanded="${isOpen ? 'true' : 'false'}">
+              <div class="loan-head-top">
+                <div class="avatar" style="background:${avatarColor(loan.name)}">${esc(initials(loan.name))}</div>
+                <div class="collect-info">
+                  <div class="borrower-name">${esc(loan.name)}</div>
+                  <div class="muted-line">${esc(rateText)}</div>
+                </div>
+                <div class="loan-principal">
+                  <div class="val">${esc(formatINR(calc.principalLeft))}</div>
+                  <div class="lbl">principal left</div>
+                </div>
+              </div>
+              <div class="loan-strip">
+                <div class="strip-item">
+                  <div class="lbl">Lent</div>
+                  <div class="val">${esc(formatINR(loan.amount))}</div>
+                </div>
+                <div class="strip-item">
+                  <div class="lbl">Interest received</div>
+                  <div class="val c-success">${esc(formatINR(calc.interestReceived))}</div>
+                </div>
+                <div class="strip-item">
+                  <div class="lbl">Interest pending</div>
+                  <div class="val ${pendingClass}">${esc(formatINR(calc.interestPending))}</div>
+                  ${calc.advanceCredit > 0 ? `<div class="sub">${esc(formatINR(calc.advanceCredit))} advance paid</div>` : ''}
+                </div>
+              </div>
+            </button>
+            ${bodyHtml}
+          </div>
+        `;
+      }
+
+      function renderSummary(computed) {
+        const totalInterest = round2(computed.reduce((s, x) => s + x.calc.totalInterest, 0));
+        const totalIntReceived = round2(computed.reduce((s, x) => s + x.calc.interestReceived, 0));
+        const totalIntPending = round2(computed.reduce((s, x) => s + x.calc.interestPending, 0));
+        const totalAdvance = round2(computed.reduce((s, x) => s + x.calc.advanceCredit, 0));
+
+        const totalLent = round2(computed.reduce((s, x) => s + x.loan.amount, 0));
+        const totalReturned = round2(computed.reduce((s, x) => s + x.calc.totalReturned, 0));
+        const totalPrincipalLeft = round2(computed.reduce((s, x) => s + x.calc.principalLeft, 0));
+        const totalPaidAll = round2(totalIntReceived + totalReturned);
+
+        const byPersonMap = new Map();
+        computed.forEach(({ loan, calc }) => {
+          const key = loan.name.trim().toLowerCase();
+          if (!byPersonMap.has(key)) {
+            byPersonMap.set(key, { name: loan.name.trim(), interest: 0, paid: 0, pending: 0 });
+          }
+          const entry = byPersonMap.get(key);
+          entry.interest = round2(entry.interest + calc.totalInterest);
+          entry.paid = round2(entry.paid + calc.interestReceived);
+          entry.pending = round2(entry.pending + calc.interestPending);
+        });
+        const byPerson = Array.from(byPersonMap.values()).sort((a, b) => b.pending - a.pending || a.name.localeCompare(b.name));
+
+        return `
+          <h2 class="section-title">Summary</h2>
+          <div class="card">
+            <div class="summary-row">
+              <span class="lbl">Total interest till now</span>
+              <span class="val">${esc(formatINR(totalInterest))}</span>
+            </div>
+            <div class="summary-row">
+              <span class="lbl">Interest received</span>
+              <span class="val c-success">${esc(formatINR(totalIntReceived))}</span>
+            </div>
+            <div class="summary-row">
+              <span class="lbl">Interest pending</span>
+              <span class="val ${totalIntPending > 0 ? 'c-danger' : 'c-muted'}">${esc(formatINR(totalIntPending))}</span>
+            </div>
+            ${totalAdvance > 0 ? `
+              <div class="summary-row">
+                <span class="lbl">Advance credit</span>
+                <span class="val c-success">${esc(formatINR(totalAdvance))}</span>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="card">
+            <div class="summary-row">
+              <span class="lbl">Total money lent</span>
+              <span class="val">${esc(formatINR(totalLent))}</span>
+            </div>
+            <div class="summary-row">
+              <span class="lbl">Principal returned</span>
+              <span class="val">${esc(formatINR(totalReturned))}</span>
+            </div>
+            <div class="summary-row">
+              <span class="lbl">Principal left</span>
+              <span class="val">${esc(formatINR(totalPrincipalLeft))}</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="summary-row">
+              <span class="lbl">Total amount paid</span>
+              <span class="val">${esc(formatINR(totalPaidAll))}</span>
+            </div>
+            <div class="muted-line" style="margin-top:4px;">Interest and principal together</div>
+          </div>
+
+          <h2 class="section-title" style="margin-top:20px;">By person</h2>
+          ${byPerson.length === 0
+            ? `<div class="empty-state">No loans yet. Tap the yellow + button to add one.</div>`
+            : byPerson.map(p => `
+                <div class="person-card">
+                  <div class="person-name">
+                    <div class="avatar" style="width:36px;height:36px;font-size:15px;background:${avatarColor(p.name)}">${esc(initials(p.name))}</div>
+                    <span>${esc(p.name)}</span>
+                  </div>
+                  <div class="person-grid">
+                    <div>
+                      <div class="lbl">Interest till now</div>
+                      <div class="val">${esc(formatINR(p.interest))}</div>
+                    </div>
+                    <div>
+                      <div class="lbl">Paid</div>
+                      <div class="val c-success">${esc(formatINR(p.paid))}</div>
+                    </div>
+                    <div>
+                      <div class="lbl">Pending</div>
+                      <div class="val ${p.pending > 0 ? 'c-danger' : 'c-muted'}">${esc(formatINR(p.pending))}</div>
+                    </div>
+                  </div>
+                </div>
+              `).join('')
+          }
+
+          <div style="margin-top:18px;">
+            <button type="button" class="btn btn-full" data-action="download-csv">Download Excel file</button>
+          </div>
+        `;
+      }
+
+      // CSV export with BOM for Excel
+      function downloadCSV() {
+        const today = todayISO();
+        const header = ['Borrower', 'Phone', 'Given on', 'Amount', 'Rate per 100', 'Interest due on', 'Interest', 'Received', 'Pending'];
+        const rows = loans.map(loan => {
+          const calc = calcLoan(loan, today);
+          return [
+            loan.name,
+            loan.phone,
+            loan.date,
+            loan.amount,
+            loan.rate,
+            calc.nextDueDate,
+            calc.totalInterest,
+            calc.interestReceived,
+            calc.interestPending
+          ];
+        });
+        const csvCell = v => {
+          const s = String(v == null ? '' : v);
+          return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+        };
+        const content = '\uFEFF' + [header, ...rows].map(r => r.map(csvCell).join(',')).join('\r\n');
+        const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `loan-ledger-${today}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Excel CSV downloaded');
+      }
+
+      // Bottom sheets helpers
+      function openOverlay(id) {
+        const el = document.getElementById(id);
+        el.classList.add('open');
+        el.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeOverlay(id) {
+        const el = document.getElementById(id);
+        el.classList.remove('open');
+        el.setAttribute('aria-hidden', 'true');
+      }
+
+      function syncLoanSheetChips() {
+        const rateVal = document.getElementById('fRate').value.trim();
+        document.querySelectorAll('#rateChips .rate-chip').forEach(btn => {
+          btn.classList.toggle('active', Number(btn.dataset.rate) === Number(rateVal) && rateVal !== '');
+        });
+        document.querySelectorAll('#unitSeg button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.unit === loanUnit);
+        });
+        document.querySelectorAll('#typeSeg button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.type === loanType);
+        });
+      }
+
+      function renderSheetProofs() {
+        const box = document.getElementById('sheetProofList');
+        box.innerHTML = pendingSheetProofs.map((p, idx) => `
+          <span class="proof-link">
+            <span>Proof ${idx + 1}</span>
+            <button type="button" data-sheet-proof-rm="${idx}" style="border:0;background:transparent;color:var(--danger);font-weight:800;cursor:pointer;padding:0 2px;">×</button>
+          </span>
+        `).join('');
+      }
+
+      function openLoanSheet(loanId) {
+        const err = document.getElementById('loanFormError');
+        err.classList.add('hidden');
+        document.getElementById('fProofs').value = '';
+        if (loanId) {
+          const loan = loans.find(l => l.id === loanId);
+          if (!loan) return;
+          editingLoanId = loan.id;
+          document.getElementById('loanSheetTitle').textContent = 'Edit loan';
+          document.getElementById('fName').value = loan.name;
+          document.getElementById('fPhone').value = loan.phone;
+          document.getElementById('fAmount').value = loan.amount;
+          document.getElementById('fDate').value = loan.date;
+          document.getElementById('fRate').value = loan.rate;
+          document.getElementById('fNotes').value = loan.notes;
+          loanUnit = loan.unit === 'year' ? 'year' : 'month';
+          loanType = loan.type === 'compound' ? 'compound' : 'simple';
+          pendingSheetProofs = loan.proofs.slice();
+        } else {
+          editingLoanId = null;
+          document.getElementById('loanSheetTitle').textContent = 'New loan';
+          document.getElementById('fName').value = '';
+          document.getElementById('fPhone').value = '';
+          document.getElementById('fAmount').value = '';
+          document.getElementById('fDate').value = todayISO();
+          document.getElementById('fRate').value = '1';
+          document.getElementById('fNotes').value = '';
+          loanUnit = 'month';
+          loanType = 'simple';
+          pendingSheetProofs = [];
+        }
+        syncLoanSheetChips();
+        renderSheetProofs();
+        openOverlay('loanSheetOverlay');
+      }
+
+      function openReceiveSheet(loanId, prefillAmount, prefillDate) {
+        const loan = loans.find(l => l.id === loanId);
+        if (!loan) return;
+        const calc = calcLoan(loan, todayISO());
+        receiveLoanId = loan.id;
+        receivePendingAmt = calc.interestPending;
+
+        document.getElementById('receiveSheetTitle').textContent = `Interest from ${loan.name}`;
+        document.getElementById('receivePendingLine').textContent = `Pending interest: ${formatINR(calc.interestPending)}`;
+        document.getElementById('rAmount').value = prefillAmount != null ? prefillAmount : (calc.interestPending > 0 ? calc.interestPending : '');
+        document.getElementById('rDate').value = prefillDate || todayISO();
+        document.getElementById('receiveFormError').classList.add('hidden');
+        document.getElementById('overpayChoiceBox').classList.add('hidden');
+        document.getElementById('receiveActionsRow').classList.remove('hidden');
+
+        const amtNum = round2(Number(prefillAmount) || 0);
+        if (prefillAmount != null && amtNum > calc.interestPending + 0.005) {
+          showOverpayChoice(amtNum, calc.interestPending);
+        }
+
+        openOverlay('receiveSheetOverlay');
+      }
+
+      function showOverpayChoice(amount, pending) {
+        const extra = round2(amount - pending);
+        document.getElementById('overpayTitle').textContent =
+          `Extra ${formatINR(extra)} paid above ${formatINR(pending)} pending interest`;
+        document.getElementById('overpayChoiceBox').classList.remove('hidden');
+        document.getElementById('receiveActionsRow').classList.add('hidden');
+      }
+
+      function commitInterestReceipt(loanId, amount, date, mode) {
+        const loan = loans.find(l => l.id === loanId);
+        if (!loan) return;
+        const calc = calcLoan(loan, todayISO());
+        const amt = round2(amount);
+        const dt = date || todayISO();
+
+        if (mode === 'principal' && amt > calc.interestPending + 0.005) {
+          const pendingPart = round2(calc.interestPending);
+          const extraPart = round2(amt - pendingPart);
+          if (pendingPart > 0) loan.receipts.push({ date: dt, amount: pendingPart });
+          if (extraPart > 0) loan.returns.push({ date: dt, amount: extraPart });
+          showToast('Saved to interest & principal');
+        } else {
+          loan.receipts.push({ date: dt, amount: amt });
+          showToast('Interest payment saved');
+        }
+        loan.updated = Date.now();
+        persistLoans();
+        closeOverlay('receiveSheetOverlay');
+        render();
+      }
+
+      async function openProofPreview(proofId, label) {
+        document.getElementById('proofSheetTitle').textContent = label || 'Proof';
+        const body = document.getElementById('proofPreviewBody');
+        body.innerHTML = `<div class="muted-line">Loading proof…</div>`;
+        openOverlay('proofSheetOverlay');
+        let asset = await loadProofAsset(proofId);
+        if ((!asset || !asset.dataUrl) && isDriveSignedIn()) {
+          const proofRef = findProofRef(proofId);
+          if (proofRef && proofRef.driveId) {
+            try {
+              asset = await downloadProofFromDrive(proofRef);
+            } catch (err) {
+              asset = null;
+            }
+          }
+        }
+        if (!asset || !asset.dataUrl) {
+          body.innerHTML = `<div class="empty-state">Proof file is not on this device yet. Tap the cloud icon to sync with Google Drive.</div>`;
+          return;
+        }
+        if (String(asset.type).startsWith('image/') || asset.dataUrl.startsWith('data:image/')) {
+          body.innerHTML = `<img class="proof-preview-img" src="${esc(asset.dataUrl)}" alt="${esc(asset.name)}" />`;
+        } else {
+          body.innerHTML = `
+            <div class="card" style="text-align:center;">
+              <div style="font-weight:700;margin-bottom:10px;">${esc(asset.name)}</div>
+              <a class="btn" href="${esc(asset.dataUrl)}" download="${esc(asset.name)}">Download file</a>
+            </div>
+          `;
+        }
+      }
+
+      // Event bindings
+      document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+      document.getElementById('fabAdd').addEventListener('click', () => openLoanSheet(null));
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTab = btn.dataset.tab;
+          render();
+          window.scrollTo(0, 0);
+        });
+      });
+
+      ['loanSheetOverlay', 'receiveSheetOverlay', 'proofSheetOverlay'].forEach(id => {
+        document.getElementById(id).addEventListener('click', e => {
+          if (e.target.id === id) closeOverlay(id);
+        });
+      });
+
+      document.getElementById('loanCancelBtn').addEventListener('click', () => closeOverlay('loanSheetOverlay'));
+      document.getElementById('receiveCancelBtn').addEventListener('click', () => closeOverlay('receiveSheetOverlay'));
+      document.getElementById('proofCloseBtn').addEventListener('click', () => closeOverlay('proofSheetOverlay'));
+
+      document.getElementById('rateChips').addEventListener('click', e => {
+        const btn = e.target.closest('.rate-chip');
+        if (!btn) return;
+        document.getElementById('fRate').value = btn.dataset.rate;
+        syncLoanSheetChips();
+      });
+
+      document.getElementById('fRate').addEventListener('input', syncLoanSheetChips);
+
+      document.getElementById('unitSeg').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        loanUnit = btn.dataset.unit;
+        syncLoanSheetChips();
+      });
+
+      document.getElementById('typeSeg').addEventListener('click', e => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        loanType = btn.dataset.type;
+        syncLoanSheetChips();
+      });
+
+      document.getElementById('fProofs').addEventListener('change', async e => {
+        const files = Array.from(e.target.files || []);
+        for (const f of files) {
+          try {
+            const saved = await saveProofAsset(f);
+            pendingSheetProofs.push(saved);
+          } catch (err) {
+            showToast('Could not attach proof');
+          }
+        }
+        e.target.value = '';
+        renderSheetProofs();
+      });
+
+      document.getElementById('sheetProofList').addEventListener('click', e => {
+        const btn = e.target.closest('button[data-sheet-proof-rm]');
+        if (!btn) return;
+        const idx = Number(btn.dataset.sheetProofRm);
+        pendingSheetProofs.splice(idx, 1);
+        renderSheetProofs();
+      });
+
+      document.getElementById('loanForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('loanFormError');
+        const name = document.getElementById('fName').value.trim();
+        const phone = document.getElementById('fPhone').value.trim();
+        const amount = Number(document.getElementById('fAmount').value);
+        const date = document.getElementById('fDate').value;
+        const rate = Number(document.getElementById('fRate').value);
+        const notes = document.getElementById('fNotes').value.trim();
+
+        if (!name) {
+          err.textContent = 'Please enter the borrower name.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (!(amount > 0)) {
+          err.textContent = 'Please enter a valid loan amount.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (!date) {
+          err.textContent = 'Please select the date given.';
+          err.classList.remove('hidden');
+          return;
+        }
+        if (isNaN(rate) || rate < 0) {
+          err.textContent = 'Please enter a valid interest rate.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        if (editingLoanId) {
+          const loan = loans.find(l => l.id === editingLoanId);
+          if (loan) {
+            loan.name = name;
+            loan.phone = phone;
+            loan.amount = amount;
+            loan.date = date;
+            loan.rate = rate;
+            loan.unit = loanUnit;
+            loan.type = loanType;
+            loan.notes = notes;
+            loan.proofs = pendingSheetProofs.slice();
+            loan.updated = Date.now();
+          }
+          showToast('Loan updated');
+        } else {
+          loans.push(normalizeLoan({
+            id: uid(),
+            name,
+            phone,
+            amount,
+            date,
+            rate,
+            unit: loanUnit,
+            type: loanType,
+            notes,
+            returns: [],
+            receipts: [],
+            paid: [],
+            proofs: pendingSheetProofs.slice(),
+            created: Date.now()
+          }));
+          showToast('Loan saved');
+        }
+
+        persistLoans();
+        closeOverlay('loanSheetOverlay');
+        render();
+      });
+
+      document.getElementById('receiveForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const err = document.getElementById('receiveFormError');
+        err.classList.add('hidden');
+        const amt = round2(Number(document.getElementById('rAmount').value));
+        const dt = document.getElementById('rDate').value || todayISO();
+
+        if (!(amt > 0)) {
+          err.textContent = 'Please enter an amount greater than ₹0.';
+          err.classList.remove('hidden');
+          return;
+        }
+
+        if (amt > receivePendingAmt + 0.005) {
+          showOverpayChoice(amt, receivePendingAmt);
+          return;
+        }
+
+        commitInterestReceipt(receiveLoanId, amt, dt, 'interest');
+      });
+
+      document.getElementById('overpayPrincipalBtn').addEventListener('click', () => {
+        const amt = round2(Number(document.getElementById('rAmount').value));
+        const dt = document.getElementById('rDate').value || todayISO();
+        if (amt > 0) commitInterestReceipt(receiveLoanId, amt, dt, 'principal');
+      });
+
+      document.getElementById('overpayInterestBtn').addEventListener('click', () => {
+        const amt = round2(Number(document.getElementById('rAmount').value));
+        const dt = document.getElementById('rDate').value || todayISO();
+        if (amt > 0) commitInterestReceipt(receiveLoanId, amt, dt, 'interest');
+      });
+
+      document.getElementById('cardProofInput').addEventListener('change', async e => {
+        const loan = loans.find(l => l.id === cardProofLoanId);
+        const files = Array.from(e.target.files || []);
+        if (loan && files.length) {
+          for (const f of files) {
+            try {
+              const saved = await saveProofAsset(f);
+              loan.proofs.push(saved);
+              loan.updated = Date.now();
+            } catch (err) {
+              showToast('Could not save proof');
+            }
+          }
+          persistLoans();
+          render();
+          showToast('Proof added');
+        }
+        e.target.value = '';
+        cardProofLoanId = null;
+      });
+
+      const viewRoot = document.getElementById('viewRoot');
+      viewRoot.addEventListener('input', e => {
+        if (e.target.id === 'searchInput') {
+          searchQuery = e.target.value;
+          const pos = e.target.selectionStart;
+          render();
+          const inp = document.getElementById('searchInput');
+          if (inp) {
+            inp.focus();
+            try { inp.setSelectionRange(pos, pos); } catch (_) {}
+          }
+        }
+      });
+
+      viewRoot.addEventListener('click', e => {
+        const target = e.target.closest('[data-action]');
+        if (!target) return;
+        const action = target.dataset.action;
+        const id = target.dataset.id;
+
+        if (action === 'open-receive') {
+          openReceiveSheet(id, null, null);
+        } else if (action === 'toggle-loan') {
+          if (expandedLoans.has(id)) expandedLoans.delete(id);
+          else expandedLoans.add(id);
+          render();
+        } else if (action === 'toggle-months') {
+          if (expandedMonths.has(id)) expandedMonths.delete(id);
+          else expandedMonths.add(id);
+          render();
+        } else if (action === 'edit-loan') {
+          openLoanSheet(id);
+        } else if (action === 'delete-loan') {
+          if (armedDeletes.has(id)) {
+            clearTimeout(deleteArmTimers.get(id));
+            deleteArmTimers.delete(id);
+            armedDeletes.delete(id);
+            deletedMap[id] = Date.now();
+            loans = loans.filter(l => l.id !== id);
+            expandedLoans.delete(id);
+            expandedMonths.delete(id);
+            persistLoans();
+            render();
+            showToast('Loan deleted');
+          } else {
+            armedDeletes.add(id);
+            const t = setTimeout(() => {
+              armedDeletes.delete(id);
+              deleteArmTimers.delete(id);
+              render();
+            }, 4000);
+            deleteArmTimers.set(id, t);
+            render();
+          }
+        } else if (action === 'add-receipt-inline') {
+          const dt = (document.getElementById('addRecDate_' + id) || {}).value || todayISO();
+          const amt = round2(Number((document.getElementById('addRecAmt_' + id) || {}).value));
+          if (!(amt > 0)) {
+            showToast('Enter an amount first');
+            return;
+          }
+          const loan = loans.find(l => l.id === id);
+          if (!loan) return;
+          const calc = calcLoan(loan, todayISO());
+          if (amt > calc.interestPending + 0.005) {
+            openReceiveSheet(id, amt, dt);
+          } else {
+            commitInterestReceipt(id, amt, dt, 'interest');
+          }
+        } else if (action === 'remove-receipt') {
+          const idx = Number(target.dataset.idx);
+          const loan = loans.find(l => l.id === id);
+          if (loan && loan.receipts[idx]) {
+            loan.receipts.splice(idx, 1);
+            loan.updated = Date.now();
+            persistLoans();
+            render();
+            showToast('Payment removed');
+          }
+        } else if (action === 'add-return-inline') {
+          const dt = (document.getElementById('addRetDate_' + id) || {}).value || todayISO();
+          const amt = round2(Number((document.getElementById('addRetAmt_' + id) || {}).value));
+          if (!(amt > 0)) {
+            showToast('Enter an amount first');
+            return;
+          }
+          const loan = loans.find(l => l.id === id);
+          if (!loan) return;
+          loan.returns.push({ date: dt, amount: amt });
+          loan.updated = Date.now();
+          persistLoans();
+          render();
+          showToast('Principal return added');
+        } else if (action === 'remove-return') {
+          const idx = Number(target.dataset.idx);
+          const loan = loans.find(l => l.id === id);
+          if (loan && loan.returns[idx]) {
+            loan.returns.splice(idx, 1);
+            loan.updated = Date.now();
+            persistLoans();
+            render();
+            showToast('Principal return removed');
+          }
+        } else if (action === 'undo-legacy-paid') {
+          const num = Number(target.dataset.num);
+          const loan = loans.find(l => l.id === id);
+          if (loan && Array.isArray(loan.paid)) {
+            loan.paid = loan.paid.filter(n => Number(n) !== num);
+            loan.updated = Date.now();
+            persistLoans();
+            render();
+            showToast('Month marked pending');
+          }
+        } else if (action === 'add-proof') {
+          cardProofLoanId = id;
+          document.getElementById('cardProofInput').click();
+        } else if (action === 'view-proof') {
+          openProofPreview(target.dataset.proofId, target.dataset.proofLabel);
+        } else if (action === 'download-csv') {
+          downloadCSV();
+        }
+      });
+
+      // Google Drive Sync & Manual Backup
+      function getSavedClientId() {
+        try { return (localStorage.getItem(CLIENT_ID_KEY) || DEFAULT_DRIVE_CLIENT_ID).trim(); } catch (e) { return DEFAULT_DRIVE_CLIENT_ID; }
+      }
+
+      function setSavedClientId(val) {
+        try { localStorage.setItem(CLIENT_ID_KEY, String(val || '').trim()); } catch (e) {}
+      }
+
+      function saveDriveSession(token, expiry, autoEnabled) {
+        driveAccessToken = token || '';
+        driveTokenExpiry = Number(expiry) || 0;
+        try {
+          if (driveAccessToken && driveTokenExpiry) {
+            localStorage.setItem(DRIVE_TOKEN_KEY, driveAccessToken);
+            localStorage.setItem(DRIVE_EXPIRY_KEY, String(driveTokenExpiry));
+          } else {
+            localStorage.removeItem(DRIVE_TOKEN_KEY);
+            localStorage.removeItem(DRIVE_EXPIRY_KEY);
+          }
+          if (autoEnabled === true) localStorage.setItem(DRIVE_AUTO_KEY, '1');
+          if (autoEnabled === false) localStorage.removeItem(DRIVE_AUTO_KEY);
+        } catch (e) {}
+      }
+
+      function loadDriveSession() {
+        try {
+          const tok = localStorage.getItem(DRIVE_TOKEN_KEY) || '';
+          const exp = Number(localStorage.getItem(DRIVE_EXPIRY_KEY)) || 0;
+          const auto = localStorage.getItem(DRIVE_AUTO_KEY) === '1';
+          if (tok && Date.now() < exp - 15000) {
+            driveAccessToken = tok;
+            driveTokenExpiry = exp;
+          }
+          return { auto, valid: Boolean(driveAccessToken && Date.now() < driveTokenExpiry - 15000) };
+        } catch (e) {
+          return { auto: false, valid: false };
+        }
+      }
+
+      function isDriveSignedIn() {
+        return Boolean(driveAccessToken && Date.now() < driveTokenExpiry - 15000);
+      }
+
+      function updateSyncUI(state, msg) {
+        if (msg) driveStatusMsg = msg;
+        const dot = document.getElementById('syncDot');
+        const txt = document.getElementById('syncStatusText');
+        const connRow = document.getElementById('driveConnectedRow');
+        if (dot) {
+          dot.classList.remove('ok', 'busy', 'err');
+          if (state) dot.classList.add(state);
+        }
+        if (txt) txt.textContent = driveStatusMsg;
+        if (connRow) connRow.style.display = isDriveSignedIn() ? 'grid' : 'none';
+      }
+
+      function findProofRef(proofId) {
+        for (const l of loans) {
+          for (const p of l.proofs) {
+            if (p.id === proofId) return p;
+          }
+        }
+        return null;
+      }
+
+      function loadGIS() {
+        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
+          return Promise.resolve();
+        }
+        if (gsiLoadPromise) return gsiLoadPromise;
+        gsiLoadPromise = new Promise((resolve, reject) => {
+          const s = document.createElement('script');
+          s.src = 'https://accounts.google.com/gsi/client';
+          s.async = true;
+          s.defer = true;
+          s.onload = () => resolve();
+          s.onerror = () => {
+            gsiLoadPromise = null;
+            reject(new Error('Could not load Google Sign-In. Check your internet connection.'));
+          };
+          document.head.appendChild(s);
+        });
+        return gsiLoadPromise;
+      }
+
+      async function requestDriveToken(clientId) {
+        await loadGIS();
+        return new Promise((resolve, reject) => {
+          const tokenClient = window.google.accounts.oauth2.initTokenClient({
+            client_id: clientId,
+            scope: DRIVE_SCOPE,
+            callback: resp => {
+              if (resp && resp.access_token) {
+                const exp = Date.now() + ((Number(resp.expires_in) || 3500) * 1000);
+                saveDriveSession(resp.access_token, exp, true);
+                resolve(driveAccessToken);
+              } else {
+                reject(new Error(resp && resp.error ? resp.error : 'Sign-in cancelled.'));
+              }
+            },
+            error_callback: () => reject(new Error('Google sign-in popup was closed or blocked.'))
+          });
+          tokenClient.requestAccessToken({ prompt: '' });
+        });
+      }
+
+      async function driveFetch(url, options) {
+        const opts = Object.assign({}, options || {});
+        opts.headers = Object.assign({ Authorization: 'Bearer ' + driveAccessToken }, opts.headers || {});
+        const res = await fetch(url, opts);
+        if (res.status === 401) {
+          saveDriveSession('', 0, null);
+          throw new Error('Google session expired. Tap Sign in & Sync again.');
+        }
+        if (!res.ok) {
+          const txt = await res.text().catch(() => '');
+          throw new Error('Google Drive error (' + res.status + ')' + (txt ? ': ' + txt.slice(0, 120) : ''));
+        }
+        return res;
+      }
+
+      async function ensureDriveFolder() {
+        if (driveFolderId) return driveFolderId;
+        const q = encodeURIComponent(`name='${DRIVE_FOLDER_NAME}' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+        const listRes = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=5`);
+        const listData = await listRes.json();
+        if (listData.files && listData.files.length) {
+          driveFolderId = listData.files[0].id;
+          return driveFolderId;
+        }
+        const createRes = await driveFetch('https://www.googleapis.com/drive/v3/files', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: DRIVE_FOLDER_NAME,
+            mimeType: 'application/vnd.google-apps.folder'
+          })
+        });
+        const created = await createRes.json();
+        driveFolderId = created.id;
+        return driveFolderId;
+      }
+
+      async function findDriveDataFile(folderId) {
+        if (driveDataFileId) return driveDataFileId;
+        const q = encodeURIComponent(`name='${DRIVE_DATA_FILE}' and '${folderId}' in parents and trashed=false`);
+        const res = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)&pageSize=5`);
+        const data = await res.json();
+        if (data.files && data.files.length) {
+          driveDataFileId = data.files[0].id;
+          return driveDataFileId;
+        }
+        return '';
+      }
+
+      function dataUrlToBlob(dataUrl) {
+        const parts = String(dataUrl).split(',');
+        const mimeMatch = (parts[0] || '').match(/:(.*?);/);
+        const mime = mimeMatch ? mimeMatch[1] : 'application/octet-stream';
+        const bin = atob(parts[1] || '');
+        const arr = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+        return new Blob([arr], { type: mime });
+      }
+
+      function blobToDataUrl(blob) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.onerror = () => reject(new Error('Could not read downloaded proof'));
+          reader.readAsDataURL(blob);
+        });
+      }
+
+      async function uploadProofToDrive(folderId, proofRef) {
+        if (proofRef.driveId) return proofRef.driveId;
+        const localAsset = await loadProofAsset(proofRef.id);
+        if (!localAsset || !localAsset.dataUrl) return '';
+        const blob = dataUrlToBlob(localAsset.dataUrl);
+        const meta = {
+          name: `${proofRef.id}_${(proofRef.name || 'proof').replace(/[^a-zA-Z0-9._-]/g, '_')}`,
+          parents: [folderId]
+        };
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+        form.append('file', blob);
+        const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+          method: 'POST',
+          body: form
+        });
+        const uploaded = await res.json();
+        proofRef.driveId = uploaded.id;
+        proofRef.type = localAsset.type || proofRef.type || blob.type;
+        return uploaded.id;
+      }
+
+      async function downloadProofFromDrive(proofRef) {
+        const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(proofRef.driveId)}?alt=media`);
+        const blob = await res.blob();
+        const dataUrl = await blobToDataUrl(blob);
+        const record = {
+          id: proofRef.id,
+          name: proofRef.name || 'Proof',
+          type: proofRef.type || blob.type || 'application/octet-stream',
+          dataUrl
+        };
+        memoryProofs.set(record.id, record);
+        try {
+          const db = await openProofDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(IDB_STORE, 'readwrite');
+            tx.objectStore(IDB_STORE).put(record, record.id);
+            tx.oncomplete = () => resolve();
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (err) {}
+        return record;
+      }
+
+      function mergeLedgers(localLoans, localDeleted, remoteLoans, remoteDeleted) {
+        const mergedDeleted = Object.assign({}, remoteDeleted || {}, localDeleted || {});
+        Object.keys(mergedDeleted).forEach(id => {
+          mergedDeleted[id] = Math.max(Number(localDeleted && localDeleted[id]) || 0, Number(remoteDeleted && remoteDeleted[id]) || 0);
+        });
+        const map = new Map();
+        (remoteLoans || []).map(normalizeLoan).forEach(l => map.set(l.id, l));
+        (localLoans || []).map(normalizeLoan).forEach(l => {
+          const existing = map.get(l.id);
+          if (!existing || (Number(l.updated) || 0) >= (Number(existing.updated) || 0)) {
+            map.set(l.id, l);
+          }
+        });
+        const merged = [];
+        map.forEach(l => {
+          const delTs = Number(mergedDeleted[l.id]) || 0;
+          if (!delTs || (Number(l.updated) || 0) > delTs) {
+            merged.push(l);
+          }
+        });
+        return { loans: merged, deletedMap: mergedDeleted };
+      }
+
+      async function saveDriveDataFile(folderId, payload) {
+        const existingId = await findDriveDataFile(folderId);
+        const bodyBlob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+        if (existingId) {
+          await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(existingId)}?uploadType=media`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: bodyBlob
+          });
+          return existingId;
+        }
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify({ name: DRIVE_DATA_FILE, parents: [folderId] })], { type: 'application/json' }));
+        form.append('file', bodyBlob);
+        const res = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id', {
+          method: 'POST',
+          body: form
+        });
+        const created = await res.json();
+        driveDataFileId = created.id;
+        return driveDataFileId;
+      }
+
+      async function syncWithDrive(silent) {
+        if (!isDriveSignedIn() || driveBusy) return;
+        driveBusy = true;
+        updateSyncUI('busy', 'Syncing with Google Drive…');
+        try {
+          const folderId = await ensureDriveFolder();
+          const fileId = await findDriveDataFile(folderId);
+          let remoteLoans = [];
+          let remoteDeleted = {};
+          if (fileId) {
+            const res = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`);
+            const text = await res.text();
+            if (text.trim()) {
+              const parsed = JSON.parse(text);
+              if (Array.isArray(parsed)) {
+                remoteLoans = parsed;
+              } else if (parsed && typeof parsed === 'object') {
+                remoteLoans = Array.isArray(parsed.loans) ? parsed.loans : [];
+                remoteDeleted = parsed.deletedMap && typeof parsed.deletedMap === 'object' ? parsed.deletedMap : {};
+              }
+            }
+          }
+
+          const merged = mergeLedgers(loans, deletedMap, remoteLoans, remoteDeleted);
+          loans = merged.loans;
+          deletedMap = merged.deletedMap;
+
+          // Upload any local proofs that haven't been sent to Drive yet
+          for (const loan of loans) {
+            for (const proofRef of loan.proofs) {
+              if (!proofRef.driveId) {
+                try {
+                  await uploadProofToDrive(folderId, proofRef);
+                } catch (e) {}
+              }
+            }
+          }
+
+          const payload = { version: 1, updatedAt: Date.now(), loans, deletedMap };
+          await saveDriveDataFile(folderId, payload);
+          persistLoans(true);
+          render();
+          const timeStr = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit' });
+          updateSyncUI('ok', `Auto-sync ON · Last synced at ${timeStr}.`);
+          if (!silent) showToast('Synced with Google Drive');
+        } catch (err) {
+          updateSyncUI('err', 'Sync failed: ' + (err && err.message ? err.message : 'unknown error'));
+          if (!silent) showToast('Could not sync with Drive');
+        } finally {
+          driveBusy = false;
+        }
+      }
+
+      function scheduleDrivePush() {
+        clearTimeout(driveSyncTimer);
+        driveSyncTimer = setTimeout(() => {
+          syncWithDrive(true);
+        }, 700);
+      }
+
+      function exportBackupJSON() {
+        const today = todayISO();
+        const payload = JSON.stringify({ version: 1, exportedAt: Date.now(), loans, deletedMap }, null, 2);
+        const blob = new Blob([payload], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `loan-ledger-backup-${today}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Backup JSON downloaded');
+      }
+
+      // Sync Sheet event listeners
+      document.getElementById('syncBtn').addEventListener('click', () => {
+        document.getElementById('driveClientId').value = getSavedClientId();
+        updateSyncUI(isDriveSignedIn() ? 'ok' : (driveBusy ? 'busy' : ''), driveStatusMsg);
+        openOverlay('syncSheetOverlay');
+      });
+
+      document.getElementById('syncSheetOverlay').addEventListener('click', e => {
+        if (e.target.id === 'syncSheetOverlay') closeOverlay('syncSheetOverlay');
+      });
+
+      document.getElementById('syncCloseBtn').addEventListener('click', () => closeOverlay('syncSheetOverlay'));
+
+      document.getElementById('saveClientIdBtn').addEventListener('click', () => {
+        const val = document.getElementById('driveClientId').value.trim();
+        setSavedClientId(val);
+        showToast(val ? 'Client ID saved' : 'Client ID cleared');
+      });
+
+      document.getElementById('driveSignInBtn').addEventListener('click', async () => {
+        const clientId = document.getElementById('driveClientId').value.trim();
+        if (!clientId) {
+          updateSyncUI('err', 'Paste your Google OAuth Client ID first.');
+          showToast('Enter Client ID first');
+          return;
+        }
+        setSavedClientId(clientId);
+        updateSyncUI('busy', 'Opening Google sign-in…');
+        try {
+          await requestDriveToken(clientId);
+          await syncWithDrive(false);
+        } catch (err) {
+          updateSyncUI('err', err && err.message ? err.message : 'Google sign-in failed.');
+        }
+      });
+
+      document.getElementById('driveSyncNowBtn').addEventListener('click', () => syncWithDrive(false));
+
+      document.getElementById('driveSignOutBtn').addEventListener('click', () => {
+        saveDriveSession('', 0, false);
+        driveFolderId = '';
+        driveDataFileId = '';
+        updateSyncUI('', 'Disconnected. Local data is still safely stored on this device.');
+        showToast('Disconnected from Drive');
+      });
+
+      document.getElementById('exportBackupBtn').addEventListener('click', exportBackupJSON);
+      document.getElementById('importBackupBtn').addEventListener('click', () => {
+        document.getElementById('importBackupInput').click();
+      });
+
+      document.getElementById('importBackupInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        e.target.value = '';
+        if (!file) return;
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          const impLoans = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.loans) ? parsed.loans : []);
+          const impDel = parsed && parsed.deletedMap && typeof parsed.deletedMap === 'object' ? parsed.deletedMap : {};
+          const merged = mergeLedgers(loans, deletedMap, impLoans, impDel);
+          loans = merged.loans;
+          deletedMap = merged.deletedMap;
+          persistLoans(false);
+          render();
+          showToast('Backup imported');
+        } catch (err) {
+          showToast('Invalid backup file');
+        }
+      });
+
+      // Auto-sync triggers
+      function startAutoSync() {
+        const session = loadDriveSession();
+        if (session.valid) {
+          updateSyncUI('busy', 'Auto-syncing with Google Drive…');
+          syncWithDrive(true);
+        } else if (session.auto) {
+          updateSyncUI('', 'Tap the cloud icon once to refresh Google Drive sign-in.');
+        }
+        window.addEventListener('online', () => {
+          if (isDriveSignedIn()) syncWithDrive(true);
+        });
+        document.addEventListener('visibilitychange', () => {
+          if (document.visibilityState === 'visible' && isDriveSignedIn()) {
+            syncWithDrive(true);
+          }
+        });
+        setInterval(() => {
+          if (document.visibilityState === 'visible' && isDriveSignedIn()) {
+            syncWithDrive(true);
+          }
+        }, DRIVE_POLL_MS);
+      }
+
+      // Init
+      initTheme();
+      loadLoans();
+      updateSyncUI('', driveStatusMsg);
+      render();
+      startAutoSync();
+    })();
+  </script>
+</body>
+</html>
